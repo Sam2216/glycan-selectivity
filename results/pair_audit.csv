@@ -1,0 +1,15 @@
+gc_id,ac_id,ac_candidate_ids,gc_structure,expected_ac_structure,linkage,additional_sialic_acid,gc_source_flag,ac_source_flag,status
+281,,,Neu5Gca2-3Galb1-3(Fuca1-4)GlcNAcb-Sp0,Neu5Aca2-3Galb1-3(Fuca1-4)GlcNAcb-Sp0,a2-3,False,False,,unmatched
+282,250,250,Neu5Gca2-3Galb1-3GlcNAcb-Sp0,Neu5Aca2-3Galb1-3GlcNAcb-Sp0,a2-3,False,True,True,source-flagged
+283,255,255,Neu5Gca2-3Galb1-4(Fuca1-3)GlcNAcb-Sp0,Neu5Aca2-3Galb1-4(Fuca1-3)GlcNAcb-Sp0,a2-3,False,False,False,primary
+284,260,260,Neu5Gca2-3Galb1-4GlcNAcb-Sp0,Neu5Aca2-3Galb1-4GlcNAcb-Sp0,a2-3,False,False,False,primary
+285,264,264,Neu5Gca2-3Galb1-4Glcb-Sp0,Neu5Aca2-3Galb1-4Glcb-Sp0,a2-3,False,True,False,source-flagged
+286,,,Neu5Gca2-6GalNAca-Sp0,Neu5Aca2-6GalNAca-Sp0,a2-6,False,True,,unmatched
+287,269,269,Neu5Gca2-6Galb1-4GlcNAcb-Sp0,Neu5Aca2-6Galb1-4GlcNAcb-Sp0,a2-6,False,False,False,primary
+288,9,9,Neu5Gca-Sp8,Neu5Aca-Sp8,a-spacer,False,True,True,source-flagged
+324,,,Neu5Gcb2-6Galb1-4GlcNAc-Sp8,Neu5Acb2-6Galb1-4GlcNAc-Sp8,b2-6,False,True,,unmatched
+544,,,Neu5Gca2-3Galb1-4GlcNAcb1-3Galb1-4GlcNAcb1-2Mana1-6(Neu5Gca2-3Galb1-4GlcNAcb1-3Galb1-4GlcNAcb1-2Mana1-3)Manb1-4GlcNAcb1-4GlcNAcb-Sp24,Neu5Aca2-3Galb1-4GlcNAcb1-3Galb1-4GlcNAcb1-2Mana1-6(Neu5Gca2-3Galb1-4GlcNAcb1-3Galb1-4GlcNAcb1-2Mana1-3)Manb1-4GlcNAcb1-4GlcNAcb-Sp24,a2-3,True,False,,unmatched
+553,554,554,Neu5Gca2-8Neu5Gca2-3Galb1-4GlcNAc-Sp0,Neu5Aca2-8Neu5Gca2-3Galb1-4GlcNAc-Sp0,a2-8,True,False,False,additional-sialic-acid
+555,558,558,Neu5Gca2-8Neu5Aca2-3Galb1-4GlcNAc-Sp0,Neu5Aca2-8Neu5Aca2-3Galb1-4GlcNAc-Sp0,a2-8,True,False,False,additional-sialic-acid
+556,,,Neu5Gca2-8Neu5Gca2-3Galb1-4GlcNAcb1-3Galb1-4GlcNAc-Sp0,Neu5Aca2-8Neu5Gca2-3Galb1-4GlcNAcb1-3Galb1-4GlcNAc-Sp0,a2-8,True,False,,unmatched
+557,,,Neu5Gca2-8Neu5Gca2-6Galb1-4GlcNAc-Sp0,Neu5Aca2-8Neu5Gca2-6Galb1-4GlcNAc-Sp0,a2-8,True,True,,unmatched

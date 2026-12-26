@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A matched-pair analysis of Neu5Gc and Neu5Ac recognition in published glycan array data.">
+<title>Glycan Selectivity</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#142a27; --muted:#435b55; --paper:#f6f8f3; --white:#fff;
+  --line:#d6e1d9; --accent:#0c6654; --ac:#395c9b; --gc:#08705c;
+  font-family:system-ui,sans-serif; color:var(--ink); background:var(--paper);
+}
+* {box-sizing:border-box}
+body {margin:0; line-height:1.55}
+a {color:var(--accent); text-underline-offset:3px}
+a:focus-visible, select:focus-visible {outline:3px solid #1b8a76; outline-offset:3px}
+.wrap {width:min(100% - 2.5rem, 65rem); margin:auto}
+header {background:#e8f0e8; padding:3.2rem 0 2.8rem; border-bottom:1px solid var(--line)}
+nav {display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; margin-bottom:2rem}
+nav strong {letter-spacing:.03em}
+.links {display:flex; gap:1.2rem; flex-wrap:wrap}
+h1,h2 {font-family:Georgia,serif; margin:0; line-height:1.07; letter-spacing:-.028em}
+h1 {font-size:clamp(2.7rem,7vw,5.4rem); max-width:50rem}
+h2 {font-size:clamp(1.85rem,4vw,2.7rem)}
+p {margin:.65rem 0 0}
+.intro {font-size:1.18rem; max-width:47rem; color:var(--muted)}
+.stats {display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin:2rem 0 0}
+.stats div {border-top:1px solid #b4c9bd; padding-top:.6rem}
+dt {color:var(--muted); font-size:.9rem}
+dd {font:2.1rem Georgia,serif; margin:0}
+section {padding:2.5rem 0; border-bottom:1px solid var(--line)}
+.finding {display:grid; grid-template-columns:1.5fr 1fr; gap:2rem; align-items:center}
+.finding p {max-width:37rem}
+.effects {display:grid; grid-template-columns:1fr 1fr; gap:.75rem}
+.effects div {background:var(--white); border:1px solid var(--line); border-radius:.55rem; padding:.85rem}
+.effects dd {font-size:1.7rem}
+.caption,.muted {font-size:.9rem;color:var(--muted)}
+.controls {display:flex; gap:1rem; flex-wrap:wrap; margin:1.4rem 0 1rem}
+label {display:grid;gap:.3rem; font-weight:650; font-size:.9rem}
+select {font:inherit; padding:.55rem 2.2rem .55rem .65rem; max-width:100%; color:var(--ink); background:var(--white); border:1px solid #9bb7aa; border-radius:.35rem}
+.table {overflow-x:auto; margin-top:1rem; border:1px solid var(--line); border-radius:.55rem; background:var(--white)}
+table {border-collapse:collapse; text-align:left; width:100%; font-size:.9rem; font-variant-numeric:tabular-nums}
+th,td {padding:.67rem .8rem; border-bottom:1px solid var(--line)}
+thead {background:#eef4ee}
+tbody tr:last-child>* {border-bottom:0}
+.num {text-align:right;white-space:nowrap}
+.structure {font-family:ui-monospace,monospace; overflow-wrap:anywhere; min-width:15rem}
+.plot {min-width:11rem}
+.track {height:1.7rem; position:relative; background:#edf2ee; border-radius:.3rem}
+.zero,.join,.dot {position:absolute; top:50%; transform:translate(-50%,-50%)}
+.zero {border-left:1px dashed #667c70; height:100%}
+.join {height:2px; background:#668179; transform:translateY(-50%)}
+.dot {width:.61rem; height:.61rem; border-radius:50%; background:var(--ac)}
+.dot.gc {border-radius:0; transform:translate(-50%,-50%) rotate(45deg); background:var(--gc)}
+.dot.ac {margin-top:-.21rem}
+.dot.gc {margin-top:.21rem}
+.legend {display:flex; flex-wrap:wrap; gap:1rem; margin:.5rem 0; color:var(--muted); font-size:.85rem}
+.ac-text {color:var(--ac)} .gc-text {color:var(--gc)}
+footer {padding:1.7rem 0 2.5rem; font-size:.92rem}
+@media (max-width:670px) {
+  .finding {grid-template-columns:1fr;gap:.9rem}
+  header {padding-top:1.8rem}
+  .stats {gap:.8rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Project"><strong>Glycan Selectivity</strong><div class="links"><a href="#explorer">Pair explorer</a><a href="#sensitivity">Sensitivity</a><a href="https://github.com/Sam2216/glycan-selectivity">Code</a></div></nav>
+    <h1>What changes when Neu5Ac becomes Neu5Gc?</h1>
+    <p class="intro">A matched-pair reanalysis of published lectin microarrays. Each comparison changes one sialic acid identity while holding the printed glycan structure and spacer fixed.</p>
+    <dl class="stats">
+      <div><dt>Glycans screened</dt><dd>{{GLYCANS}}</dd></div>
+      <div><dt>Exact terminal swaps</dt><dd>{{EXACT}}</dd></div>
+      <div><dt>Primary pairs</dt><dd>{{PRIMARY}}</dd></div>
+    </dl>
+  </div>
+</header>
+<main class="wrap">
+<section class="finding" aria-labelledby="finding">
+  <div><h2 id="finding">Linkage is a strong control</h2>
+  <p>SNA.V scored α2–6 higher than α2–3 in {{LINKAGE_POSITIVE}} of {{LINKAGE_PAIRS}} unflagged linkage pairs. On the one LacNAc scaffold with both sialic acids at both linkages, that direction held for Neu5Ac and Neu5Gc.</p></div>
+  <div><dl class="effects"><div><dt>Neu5Ac</dt><dd>{{AC_LINKAGE}}</dd></div><div><dt>Neu5Gc</dt><dd>{{GC_LINKAGE}}</dd></div></dl><p class="caption">SNA.V array score shift, α2–6 minus α2–3, on LacNAc with spacer Sp0.</p></div>
+</section>
+<section id="explorer" aria-labelledby="explorer-title">
+  <h2 id="explorer-title">Inspect the matched pairs</h2>
+  <p>Switch lectins and eligibility rules to see which glycans drive each comparison.</p>
+  <div class="controls">
+    <label>Lectin <select id="lectin">{{OPTIONS}}</select></label>
+    <label>Panel <select id="panel">
+      <option value="primary">Primary</option>
+      <option value="context">Primary plus additional sialic acid</option>
+      <option value="all">All exact pairs</option>
+    </select></label>
+  </div>
+  <div class="legend"><span class="ac-text">● Neu5Ac</span><span class="gc-text">◆ Neu5Gc</span><span>Dashed line at zero</span></div>
+  <p class="muted" id="chart-info" aria-live="polite"></p>
+  <noscript>Enable JavaScript for the pair explorer. The sensitivity table below is available without JavaScript.</noscript>
+  <div class="table" tabindex="0" role="region" aria-label="Matched glycan scores">
+    <table><thead><tr><th scope="col">CFG IDs (Ac / Gc)</th><th scope="col">Neu5Ac structure</th><th scope="col" class="plot">Array score profile</th><th scope="col" class="num">Ac Z</th><th scope="col" class="num">Gc Z</th><th scope="col" class="num">ΔZ</th></tr></thead>
+    <tbody id="pairs"></tbody></table>
+  </div>
+</section>
+<section id="sensitivity" aria-labelledby="sensitivity-title">
+  <h2 id="sensitivity-title">Change the inclusion rule</h2>
+  <p>Median paired ΔZ (Neu5Gc minus Neu5Ac) across the pairs in each panel.</p>
+  <div class="table" tabindex="0" role="region" aria-label="Sensitivity results">
+  <table><thead><tr><th scope="col">Lectin</th><th scope="col">Primary</th><th scope="col">Primary plus additional sialic acid</th><th scope="col">All exact pairs</th></tr></thead><tbody>{{SENSITIVITY}}</tbody></table>
+  </div>
+  <p class="muted">The array scores combine fluorescence measurements across concentrations. The contrasts describe this panel. Direct affinity and peptide selectivity require separate measurements.</p>
+</section>
+</main>
+<footer class="wrap">
+  <p>Data derived from Bojar et al., Table S5. The original supplement is licensed CC BY-NC 4.0. <a href="https://doi.org/10.1021/acschembio.1c00689.s006">Data and attribution</a></p>
+</footer>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+const rows = JSON.parse(document.querySelector('#data').textContent);
+const lectin = document.querySelector('#lectin');
+const panel = document.querySelector('#panel');
+const target = document.querySelector('#pairs');
+const labels = {
+  'primary': 'Primary',
+  'additional-sialic-acid': 'Additional sialic acid',
+  'source-flagged': 'Flagged by source'
+};
+
+function cell(row, value, className) {
+  const element = row.insertCell();
+  element.textContent = value;
+  if (className) element.className = className;
+  return element;
+}
+
+function format(value) {
+  return value === null ? 'Missing' : value.toFixed(3);
+}
+
+function addProfile(element, ac, gc, position) {
+  if (ac === null || gc === null) return;
+  const track = document.createElement('div');
+  track.className = 'track';
+  track.setAttribute('aria-hidden', 'true');
+  element.append(track);
+  const a = position(ac);
+  const g = position(gc);
+  const nodes = [
+    ['zero', position(0)], ['join', Math.min(a, g)],
+    ['dot ac', a], ['dot gc', g]
+  ];
+  for (const [className, left] of nodes) {
+    const marker = document.createElement('span');
+    marker.className = className;
+    marker.style.left = left + '%';
+    if (className === 'join') marker.style.width = Math.abs(a - g) + '%';
+    track.append(marker);
+  }
+}
+
+function update() {
+  const lectinRows = rows.filter(row => row.lectin === lectin.value);
+  const selected = lectinRows.filter(row => panel.value === 'all'
+    || row.status === 'primary'
+    || (panel.value === 'context' && row.status === 'additional-sialic-acid'));
+  const values = lectinRows.flatMap(row => [row.ac_z, row.gc_z]).filter(v => v !== null);
+  const low = Math.min(0, ...values);
+  const high = Math.max(0, ...values);
+  const position = value => high === low ? 50 : 5 + 90 * (value - low) / (high - low);
+  document.querySelector('#chart-info').textContent =
+    selected.length + ' pairs. The score scale is fixed across panels for each lectin.';
+  target.replaceChildren();
+  for (const pair of selected) {
+    const row = target.insertRow();
+    const id = cell(row, pair.ac_id + ' / ' + pair.gc_id);
+    const status = document.createElement('div');
+    status.className = 'muted';
+    status.textContent = labels[pair.status];
+    id.append(status);
+    cell(row, pair.expected_ac_structure, 'structure');
+    addProfile(cell(row, '', 'plot'), pair.ac_z, pair.gc_z, position);
+    cell(row, format(pair.ac_z), 'num');
+    cell(row, format(pair.gc_z), 'num');
+    cell(row, format(pair.delta_z), 'num');
+  }
+}
+
+lectin.addEventListener('change', update);
+panel.addEventListener('change', update);
+update();
+</script>
+</body>
+</html>

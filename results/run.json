@@ -1,0 +1,19 @@
+{
+  "source": "https://doi.org/10.1021/acschembio.1c00689.s006",
+  "source_sha256": "2520ee50777ccafaddf603b760156882a324017ce9949d5a469f7f07c6622636",
+  "glycans": 611,
+  "source_flagged_glycans": 103,
+  "candidates": 14,
+  "pair_status": {
+    "unmatched": 6,
+    "source-flagged": 3,
+    "primary": 3,
+    "additional-sialic-acid": 2
+  },
+  "sna_linkage_delta_z": {
+    "Neu5Ac": 9.604354857155668,
+    "Neu5Gc": 6.565197165158535
+  },
+  "unflagged_linkage_pairs": 11,
+  "sna_linkage_positive": 11
+}
