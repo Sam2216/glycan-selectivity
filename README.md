@@ -6,7 +6,13 @@ Can a glycan-binding reagent distinguish Neu5Gc from Neu5Ac when the rest of the
 
 ![Two matched-pair analyses of SNA.V. The α2–6 scores are higher than the corresponding α2–3 scores in every eligible linkage pair.](docs/sna-matched-pairs.png)
 
-## Results
+## N11S docking follow-up
+
+I tested wild-type odorranalectin and N11S against free α-Neu5Gc and α-Neu5Ac on five experimental NMR backbones. The primary docking selectivity shift was near zero (median −0.006 across 15 matched runs). A second scoring function favored N11S more often, so the result depends on the scoring model. The report includes the four score distributions, sensitivity checks, a fucose reference and a direct geometry check of the proposed Ser11 contact.
+
+[Peptide docking results](docs/peptide-docking.md) · [Run or replay the analysis](docking/README.md) · [Raw poses and logs](results/docking/run-files.zip)
+
+## Glycan array results
 
 - **The assay offers few clean identity comparisons.** Of 611 printed glycans, 14 start with a Neu5Gc residue recognized by the matching rule. Eight have an exact Neu5Ac partner. Three pairs meet the primary rule. Three contain a glycan flagged by the source and two carry an additional sialic acid.
 - **SNA.V recovers the expected linkage preference.** All 11 unflagged α2–3/α2–6 pairs score higher for α2–6. Ten pairs carry Neu5Ac and one carries Neu5Gc. On the one LacNAc–Sp0 scaffold with both identities in both linkages, the α2–6 minus α2–3 shift is **+9.60 Z-score units for Neu5Ac** and **+6.57 for Neu5Gc**.

@@ -1,0 +1,377 @@
+{
+  "version": "AutoDock Vina v1.2.7",
+  "exhaustiveness": 12,
+  "modes_requested": 5,
+  "total_jobs": 217,
+  "max_evals": 3500,
+  "search_depth_max_evals": 0,
+  "raw_archive_sha256": "a26184932ed93fe61efe3cc1784c3010a194c7f8011bc81f2359aac2cec4aafd",
+  "inputs": {
+    "sources": {
+      "2JQW.pdb": [
+        "https://files.rcsb.org/download/2JQW.pdb",
+        "680b4eb754a10f8ebda966a10a24da0d3a97874004baeb59186b2b4005454d70"
+      ],
+      "FUC.sdf": [
+        "https://files.rcsb.org/ligands/download/FUC_ideal.sdf",
+        "dd6fddc4991b1f7da8524460fd1b96d5f054ff9ac424e102fd2f35ad617843a8"
+      ],
+      "NGC.sdf": [
+        "https://files.rcsb.org/ligands/download/NGC_ideal.sdf",
+        "f0fbd04f92ae9e21162b50c28a7183373793c1493d76af5d4a898b372dbf3523"
+      ],
+      "SIA.sdf": [
+        "https://files.rcsb.org/ligands/download/SIA_ideal.sdf",
+        "24c952771a239f5ff652dd4b962efb1f0b7f011fcc1a73c8ac6fdd431ff25773"
+      ]
+    },
+    "ligands": {
+      "FUC": {
+        "ccd": "FUC",
+        "smiles": "C[C@@H]1O[C@@H](O)[C@@H](O)[C@H](O)[C@@H]1O",
+        "formula": "C6H12O5",
+        "formal_charge": 0,
+        "heavy_atoms": 11,
+        "torsdof": 4
+      },
+      "NGC": {
+        "ccd": "NGC",
+        "smiles": "O=C(CO)N[C@H]1[C@H]([C@H](O)[C@H](O)CO)O[C@@](O)(C(=O)[O-])C[C@@H]1O",
+        "formula": "C11H18NO10-",
+        "formal_charge": -1,
+        "heavy_atoms": 22,
+        "torsdof": 12
+      },
+      "SIA": {
+        "ccd": "SIA",
+        "smiles": "CC(=O)N[C@H]1[C@H]([C@H](O)[C@H](O)CO)O[C@@](O)(C(=O)[O-])C[C@@H]1O",
+        "formula": "C11H18NO9-",
+        "formal_charge": -1,
+        "heavy_atoms": 21,
+        "torsdof": 10
+      }
+    },
+    "models": {
+      "1": {
+        "site_center_angstrom": [
+          2.843,
+          -0.734,
+          2.719
+        ],
+        "site_size_angstrom": [
+          20,
+          20,
+          20
+        ],
+        "whole_center_angstrom": [
+          -0.297,
+          0.946,
+          -4.434
+        ],
+        "whole_size_angstrom": [
+          29.0,
+          33.0,
+          38.0
+        ],
+        "cys6_cys16_sg_distance_angstrom": 2.037,
+        "native_ser_og_min_nonlocal_distance_angstrom": 3.708,
+        "alternate_ser_og_min_nonlocal_distance_angstrom": 2.274,
+        "alternate_chi1_rotation_degrees": -120,
+        "wt_templates": {
+          "A:1": "TYR",
+          "A:2": "ALA",
+          "A:3": "SER",
+          "A:4": "PRO",
+          "A:5": "LYS",
+          "A:6": "CYX",
+          "A:7": "PHE",
+          "A:8": "ARG",
+          "A:9": "TYR",
+          "A:10": "PRO",
+          "A:11": "ASN",
+          "A:12": "GLY",
+          "A:13": "VAL",
+          "A:14": "LEU",
+          "A:15": "ALA",
+          "A:16": "CYX",
+          "A:17": "CTHR"
+        },
+        "n11s_templates": {
+          "A:1": "TYR",
+          "A:2": "ALA",
+          "A:3": "SER",
+          "A:4": "PRO",
+          "A:5": "LYS",
+          "A:6": "CYX",
+          "A:7": "PHE",
+          "A:8": "ARG",
+          "A:9": "TYR",
+          "A:10": "PRO",
+          "A:11": "SER",
+          "A:12": "GLY",
+          "A:13": "VAL",
+          "A:14": "LEU",
+          "A:15": "ALA",
+          "A:16": "CYX",
+          "A:17": "CTHR"
+        }
+      },
+      "5": {
+        "site_center_angstrom": [
+          3.37,
+          0.221,
+          2.126
+        ],
+        "site_size_angstrom": [
+          20,
+          20,
+          20
+        ],
+        "whole_center_angstrom": [
+          1.66,
+          2.033,
+          -3.83
+        ],
+        "whole_size_angstrom": [
+          34.0,
+          30.0,
+          35.0
+        ],
+        "cys6_cys16_sg_distance_angstrom": 2.031,
+        "native_ser_og_min_nonlocal_distance_angstrom": 3.965,
+        "alternate_ser_og_min_nonlocal_distance_angstrom": 3.033,
+        "alternate_chi1_rotation_degrees": 120,
+        "wt_templates": {
+          "A:1": "TYR",
+          "A:2": "ALA",
+          "A:3": "SER",
+          "A:4": "PRO",
+          "A:5": "LYS",
+          "A:6": "CYX",
+          "A:7": "PHE",
+          "A:8": "ARG",
+          "A:9": "TYR",
+          "A:10": "PRO",
+          "A:11": "ASN",
+          "A:12": "GLY",
+          "A:13": "VAL",
+          "A:14": "LEU",
+          "A:15": "ALA",
+          "A:16": "CYX",
+          "A:17": "CTHR"
+        },
+        "n11s_templates": {
+          "A:1": "TYR",
+          "A:2": "ALA",
+          "A:3": "SER",
+          "A:4": "PRO",
+          "A:5": "LYS",
+          "A:6": "CYX",
+          "A:7": "PHE",
+          "A:8": "ARG",
+          "A:9": "TYR",
+          "A:10": "PRO",
+          "A:11": "SER",
+          "A:12": "GLY",
+          "A:13": "VAL",
+          "A:14": "LEU",
+          "A:15": "ALA",
+          "A:16": "CYX",
+          "A:17": "CTHR"
+        }
+      },
+      "9": {
+        "site_center_angstrom": [
+          3.169,
+          -0.215,
+          2.445
+        ],
+        "site_size_angstrom": [
+          20,
+          20,
+          20
+        ],
+        "whole_center_angstrom": [
+          1.742,
+          1.127,
+          -4.032
+        ],
+        "whole_size_angstrom": [
+          34.0,
+          31.0,
+          36.0
+        ],
+        "cys6_cys16_sg_distance_angstrom": 2.033,
+        "native_ser_og_min_nonlocal_distance_angstrom": 3.206,
+        "alternate_ser_og_min_nonlocal_distance_angstrom": 2.501,
+        "alternate_chi1_rotation_degrees": -120,
+        "wt_templates": {
+          "A:1": "TYR",
+          "A:2": "ALA",
+          "A:3": "SER",
+          "A:4": "PRO",
+          "A:5": "LYS",
+          "A:6": "CYX",
+          "A:7": "PHE",
+          "A:8": "ARG",
+          "A:9": "TYR",
+          "A:10": "PRO",
+          "A:11": "ASN",
+          "A:12": "GLY",
+          "A:13": "VAL",
+          "A:14": "LEU",
+          "A:15": "ALA",
+          "A:16": "CYX",
+          "A:17": "CTHR"
+        },
+        "n11s_templates": {
+          "A:1": "TYR",
+          "A:2": "ALA",
+          "A:3": "SER",
+          "A:4": "PRO",
+          "A:5": "LYS",
+          "A:6": "CYX",
+          "A:7": "PHE",
+          "A:8": "ARG",
+          "A:9": "TYR",
+          "A:10": "PRO",
+          "A:11": "SER",
+          "A:12": "GLY",
+          "A:13": "VAL",
+          "A:14": "LEU",
+          "A:15": "ALA",
+          "A:16": "CYX",
+          "A:17": "CTHR"
+        }
+      },
+      "13": {
+        "site_center_angstrom": [
+          3.236,
+          -0.026,
+          2.536
+        ],
+        "site_size_angstrom": [
+          20,
+          20,
+          20
+        ],
+        "whole_center_angstrom": [
+          1.139,
+          1.802,
+          -2.31
+        ],
+        "whole_size_angstrom": [
+          31.0,
+          32.0,
+          33.0
+        ],
+        "cys6_cys16_sg_distance_angstrom": 2.03,
+        "native_ser_og_min_nonlocal_distance_angstrom": 2.926,
+        "alternate_ser_og_min_nonlocal_distance_angstrom": 2.729,
+        "alternate_chi1_rotation_degrees": 120,
+        "wt_templates": {
+          "A:1": "TYR",
+          "A:2": "ALA",
+          "A:3": "SER",
+          "A:4": "PRO",
+          "A:5": "LYS",
+          "A:6": "CYX",
+          "A:7": "PHE",
+          "A:8": "ARG",
+          "A:9": "TYR",
+          "A:10": "PRO",
+          "A:11": "ASN",
+          "A:12": "GLY",
+          "A:13": "VAL",
+          "A:14": "LEU",
+          "A:15": "ALA",
+          "A:16": "CYX",
+          "A:17": "CTHR"
+        },
+        "n11s_templates": {
+          "A:1": "TYR",
+          "A:2": "ALA",
+          "A:3": "SER",
+          "A:4": "PRO",
+          "A:5": "LYS",
+          "A:6": "CYX",
+          "A:7": "PHE",
+          "A:8": "ARG",
+          "A:9": "TYR",
+          "A:10": "PRO",
+          "A:11": "SER",
+          "A:12": "GLY",
+          "A:13": "VAL",
+          "A:14": "LEU",
+          "A:15": "ALA",
+          "A:16": "CYX",
+          "A:17": "CTHR"
+        }
+      },
+      "17": {
+        "site_center_angstrom": [
+          3.215,
+          -0.287,
+          2.449
+        ],
+        "site_size_angstrom": [
+          20,
+          20,
+          20
+        ],
+        "whole_center_angstrom": [
+          2.592,
+          1.794,
+          -0.878
+        ],
+        "whole_size_angstrom": [
+          34.0,
+          32.0,
+          30.0
+        ],
+        "cys6_cys16_sg_distance_angstrom": 2.033,
+        "native_ser_og_min_nonlocal_distance_angstrom": 3.49,
+        "alternate_ser_og_min_nonlocal_distance_angstrom": 3.583,
+        "alternate_chi1_rotation_degrees": 120,
+        "wt_templates": {
+          "A:1": "TYR",
+          "A:2": "ALA",
+          "A:3": "SER",
+          "A:4": "PRO",
+          "A:5": "LYS",
+          "A:6": "CYX",
+          "A:7": "PHE",
+          "A:8": "ARG",
+          "A:9": "TYR",
+          "A:10": "PRO",
+          "A:11": "ASN",
+          "A:12": "GLY",
+          "A:13": "VAL",
+          "A:14": "LEU",
+          "A:15": "ALA",
+          "A:16": "CYX",
+          "A:17": "CTHR"
+        },
+        "n11s_templates": {
+          "A:1": "TYR",
+          "A:2": "ALA",
+          "A:3": "SER",
+          "A:4": "PRO",
+          "A:5": "LYS",
+          "A:6": "CYX",
+          "A:7": "PHE",
+          "A:8": "ARG",
+          "A:9": "TYR",
+          "A:10": "PRO",
+          "A:11": "SER",
+          "A:12": "GLY",
+          "A:13": "VAL",
+          "A:14": "LEU",
+          "A:15": "ALA",
+          "A:16": "CYX",
+          "A:17": "CTHR"
+        }
+      }
+    }
+  }
+}
