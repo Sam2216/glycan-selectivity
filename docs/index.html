@@ -3,90 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A matched-pair analysis of Neu5Gc and Neu5Ac recognition in published glycan array data.">
+<meta name="description" content="Audit matched glycan assay controls and explore reproducible Neu5Gc selectivity research.">
 <title>Glycan Selectivity</title>
 <style>
 :root {
-  color-scheme: light;
-  --ink:#142a27; --muted:#435b55; --paper:#f6f8f3; --white:#fff;
-  --line:#d6e1d9; --accent:#0c6654; --ac:#395c9b; --gc:#08705c;
-  font-family:system-ui,sans-serif; color:var(--ink); background:var(--paper);
+  color-scheme:light;
+  --ink:#102927; --muted:#4a625d; --paper:#f4f7f4; --white:#fff;
+  --line:#d7e4dd; --accent:#006754; --ac:#395c9b; --gc:#08705c;
+  --dark:#102a27; --mint:#9ce4c1;
+  font:100%/1.55 system-ui,sans-serif; color:var(--ink); background:var(--paper);
 }
 * {box-sizing:border-box}
-body {margin:0; line-height:1.55}
-a {color:var(--accent); text-underline-offset:3px}
-a:focus-visible, select:focus-visible {outline:3px solid #1b8a76; outline-offset:3px}
-.wrap {width:min(100% - 2.5rem, 65rem); margin:auto}
-header {background:#e8f0e8; padding:3.2rem 0 2.8rem; border-bottom:1px solid var(--line)}
-nav {display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; margin-bottom:2rem}
-nav strong {letter-spacing:.03em}
-.links {display:flex; gap:1.2rem; flex-wrap:wrap}
-h1,h2 {font-family:Georgia,serif; margin:0; line-height:1.07; letter-spacing:-.028em}
-h1 {font-size:clamp(2.7rem,7vw,5.4rem); max-width:50rem}
-h2 {font-size:clamp(1.85rem,4vw,2.7rem)}
+body {margin:0}
+a {color:var(--accent);text-underline-offset:.23em}
+a:focus-visible,select:focus-visible,[tabindex]:focus-visible {outline:3px solid #22836b;outline-offset:4px}
+.wrap {width:min(92%,72rem);margin:auto}
+header {background:var(--dark);color:#f3fff8}
+nav {min-height:4.4rem;border-bottom:1px solid #38534c;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.7rem}
+nav a {color:#d9eee3;text-decoration:none}
+nav a:hover {text-decoration:underline}
+.brand {display:inline-flex;align-items:center;gap:.65rem;font-weight:700}
+.mark {width:1.7rem;height:1.7rem;display:flex;align-items:center;justify-content:center;gap:2px;background:var(--mint);border-radius:6px}
+.mark i {width:3px;height:9px;border-radius:2px;background:var(--dark);transform:rotate(30deg)}
+.mark i:nth-child(2) {height:14px}
+.links {display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.9rem}
+h1,h2 {font-family:Georgia,serif;margin:0;line-height:1.05;letter-spacing:-.045em}
+h1 {font-size:clamp(2.75rem,6.2vw,5.35rem);max-width:43rem}
+h2 {font-size:clamp(2rem,4vw,3.2rem)}
+h3 {line-height:1.2;margin:0;letter-spacing:-.03em;font-size:1.25rem}
 p {margin:.65rem 0 0}
-.intro {font-size:1.18rem; max-width:47rem; color:var(--muted)}
-.stats {display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin:2rem 0 0}
-.stats div {border-top:1px solid #b4c9bd; padding-top:.6rem}
-dt {color:var(--muted); font-size:.9rem}
-dd {font:2.1rem Georgia,serif; margin:0}
-section {padding:2.5rem 0; border-bottom:1px solid var(--line)}
-.finding {display:grid; grid-template-columns:1.5fr 1fr; gap:2rem; align-items:center}
+.hero {display:grid;grid-template-columns:1.18fr .82fr;align-items:center;gap:clamp(1.25rem,5vw,5rem);padding:clamp(2.8rem,7vw,6rem) 0}
+.intro {font-size:clamp(1rem,1.8vw,1.19rem);max-width:36rem;color:#c3dcd0;margin-top:1.2rem}
+.actions {display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem;margin-top:1.75rem}
+.cta {display:inline-block;border-radius:.5rem;background:var(--mint);color:#12332b;padding:.75rem 1rem;font-weight:720;text-decoration:none}
+.cta:hover {background:#bef1d8}
+.actions a:not(.cta) {color:#d9eee3}
+.preview {background:#193833;border:1px solid #507169;border-radius:1rem;padding:1.15rem;box-shadow:0 18px 32px #091c194c;min-width:0}
+.preview-head {display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;border-bottom:1px solid #41635a;padding-bottom:.8rem;flex-wrap:wrap}
+.preview-head strong {font-size:1.04rem}
+.preview-head span {color:#b9d5c9;font-size:.78rem}
+.preview-metrics {margin:1rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.preview-metrics div {background:#244840;border-radius:.45rem;padding:.5rem .65rem}
+.preview-metrics dt {color:#c4dfd3;font-size:.75rem}
+.preview-metrics dd {margin:0;font:1.75rem/1.1 Georgia,serif;color:#edfef5}
+.preview-rows {list-style:none;padding:0;margin:0;font-size:.83rem}
+.preview-rows li {display:flex;justify-content:space-between;gap:.6rem;padding:.58rem 0;border-top:1px solid #41635a}
+.preview-rows strong {color:#a6edc7;text-align:right}
+.preview-rows .pending {color:#ffca90}
+.research {padding:3.3rem 0 2.6rem;border-bottom:1px solid var(--line)}
+.research > p {max-width:44rem;color:var(--muted)}
+.research-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.55rem}
+.research-card {background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:1.25rem}
+.research-card p {color:var(--muted);font-size:.92rem}
+.research-card a {display:inline-block;margin-top:.8rem;font-size:.9rem;font-weight:650}
+.figure {margin:.85rem 0 .5rem}
+.figure img {display:block;width:100%;height:auto}
+.stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.stats div {border-top:1px solid var(--line);padding-top:.6rem}
+dt {color:var(--muted);font-size:.84rem}
+dd {font:1.95rem Georgia,serif;margin:0}
+.finding {display:grid;grid-template-columns:1.5fr 1fr;gap:1.5rem;align-items:center;padding:1.4rem 0}
 .finding p {max-width:37rem}
-.effects {display:grid; grid-template-columns:1fr 1fr; gap:.75rem}
-.effects div {background:var(--white); border:1px solid var(--line); border-radius:.55rem; padding:.85rem}
-.effects dd {font-size:1.7rem}
-.caption,.muted {font-size:.9rem;color:var(--muted)}
-.controls {display:flex; gap:1rem; flex-wrap:wrap; margin:1.4rem 0 1rem}
-label {display:grid;gap:.3rem; font-weight:650; font-size:.9rem}
-select {font:inherit; padding:.55rem 2.2rem .55rem .65rem; max-width:100%; color:var(--ink); background:var(--white); border:1px solid #9bb7aa; border-radius:.35rem}
-.table {overflow-x:auto; margin-top:1rem; border:1px solid var(--line); border-radius:.55rem; background:var(--white)}
-table {border-collapse:collapse; text-align:left; width:100%; font-size:.9rem; font-variant-numeric:tabular-nums}
-th,td {padding:.67rem .8rem; border-bottom:1px solid var(--line)}
-thead {background:#eef4ee}
+.effects {display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0}
+.effects div {background:#e7f2eb;border:1px solid var(--line);border-radius:.55rem;padding:.7rem}
+.effects dd {font-size:1.6rem}
+.caption,.muted {font-size:.88rem;color:var(--muted)}
+.data-section {padding:2.55rem 0;border-bottom:1px solid var(--line)}
+.controls {display:flex;gap:1rem;flex-wrap:wrap;margin:1.25rem 0 1rem}
+label {display:grid;gap:.3rem;font-weight:650;font-size:.9rem}
+select {font:inherit;padding:.55rem 2.2rem .55rem .65rem;max-width:100%;color:var(--ink);background:var(--white);border:1px solid #9bb7aa;border-radius:.35rem}
+.table {overflow-x:auto;margin-top:1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--white)}
+table {border-collapse:collapse;text-align:left;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td {padding:.67rem .8rem;border-bottom:1px solid var(--line)}
+thead {background:#edf3ee}
 tbody tr:last-child>* {border-bottom:0}
 .num {text-align:right;white-space:nowrap}
-.structure {font-family:ui-monospace,monospace; overflow-wrap:anywhere; min-width:15rem}
+.structure {font-family:ui-monospace,monospace;overflow-wrap:anywhere;min-width:15rem}
 .plot {min-width:11rem}
-.track {height:1.7rem; position:relative; background:#edf2ee; border-radius:.3rem}
-.zero,.join,.dot {position:absolute; top:50%; transform:translate(-50%,-50%)}
-.zero {border-left:1px dashed #667c70; height:100%}
-.join {height:2px; background:#668179; transform:translateY(-50%)}
-.dot {width:.61rem; height:.61rem; border-radius:50%; background:var(--ac)}
-.dot.gc {border-radius:0; transform:translate(-50%,-50%) rotate(45deg); background:var(--gc)}
+.track {height:1.7rem;position:relative;background:#edf2ee;border-radius:.3rem}
+.zero,.join,.dot {position:absolute;top:50%;transform:translate(-50%,-50%)}
+.zero {border-left:1px dashed #667c70;height:100%}
+.join {height:2px;background:#668179;transform:translateY(-50%)}
+.dot {width:.61rem;height:.61rem;border-radius:50%;background:var(--ac)}
+.dot.gc {border-radius:0;transform:translate(-50%,-50%) rotate(45deg);background:var(--gc)}
 .dot.ac {margin-top:-.21rem}
 .dot.gc {margin-top:.21rem}
-.legend {display:flex; flex-wrap:wrap; gap:1rem; margin:.5rem 0; color:var(--muted); font-size:.85rem}
-.ac-text {color:var(--ac)} .gc-text {color:var(--gc)}
-footer {padding:1.7rem 0 2.5rem; font-size:.92rem}
-@media (max-width:670px) {
-  .finding {grid-template-columns:1fr;gap:.9rem}
-  header {padding-top:1.8rem}
-  .stats {gap:.8rem}
-}
+.legend {display:flex;flex-wrap:wrap;gap:1rem;margin:.5rem 0;color:var(--muted);font-size:.85rem}
+.ac-text {color:var(--ac)}.gc-text {color:var(--gc)}
+footer {padding:1.7rem 0 2.5rem;font-size:.88rem;color:var(--muted)}
+@media (max-width:790px) {.hero,.finding {grid-template-columns:1fr}.preview {max-width:37rem}}
+@media (max-width:600px) {.research-grid {grid-template-columns:1fr}.links {gap:.65rem}.hero {padding-top:2rem}.preview {padding:.8rem}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <nav aria-label="Project"><strong>Glycan Selectivity</strong><div class="links"><a href="#explorer">Pair explorer</a><a href="#sensitivity">Sensitivity</a><a href="https://github.com/Sam2216/glycan-selectivity/blob/main/docs/peptide-docking.md">N11S study</a><a href="https://github.com/Sam2216/glycan-selectivity">Code</a></div></nav>
-    <h1>What changes when Neu5Ac becomes Neu5Gc?</h1>
-    <p class="intro">A matched-pair reanalysis of published lectin microarrays. Each comparison changes one sialic acid identity while holding the printed glycan structure and spacer fixed.</p>
-    <dl class="stats">
-      <div><dt>Glycans screened</dt><dd>611</dd></div>
-      <div><dt>Exact terminal swaps</dt><dd>8</dd></div>
-      <div><dt>Primary pairs</dt><dd>3</dd></div>
-    </dl>
+    <nav aria-label="Main">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Glycan Selectivity</a>
+      <div class="links"><a href="workbench.html">Workbench</a><a href="#research">Research</a><a href="https://github.com/Sam2216/glycan-selectivity">GitHub ↗</a></div>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Audit glycan assay controls.</h1>
+        <p class="intro">See which Neu5Ac and Neu5Gc measurements can be compared, which controls are missing, and which rows support each result.</p>
+        <div class="actions"><a class="cta" href="workbench.html">Open assay workbench →</a><a href="#research">Explore the research ↓</a></div>
+      </div>
+      <div class="preview" aria-label="Synthetic audit preview">
+        <div class="preview-head"><strong>Control coverage</strong><span>Synthetic example</span></div>
+        <dl class="preview-metrics"><div><dt>Matched</dt><dd>4</dd></div><div><dt>Missing</dt><dd>2</dd></div><div><dt>Duplicate</dt><dd>1</dd></div></dl>
+        <ul class="preview-rows">
+          <li><span>LacNAc · α2–3 · Sp0</span><strong>+28 RFU</strong></li>
+          <li><span>LacNAc · α2–6 · Sp0</span><strong>−120 RFU</strong></li>
+          <li><span>Lactose · α2–3 · Sp0</span><strong class="pending">Missing Neu5Ac</strong></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </header>
 <main class="wrap">
-<section class="finding" aria-labelledby="finding">
-  <div><h2 id="finding">Linkage is a strong control</h2>
-  <p>SNA.V scored α2–6 higher than α2–3 in 11 of 11 unflagged linkage pairs. On the one LacNAc scaffold with both sialic acids at both linkages, that direction held for Neu5Ac and Neu5Gc.</p></div>
-  <div><dl class="effects"><div><dt>Neu5Ac</dt><dd>+9.60</dd></div><div><dt>Neu5Gc</dt><dd>+6.57</dd></div></dl><p class="caption">SNA.V array score shift, α2–6 minus α2–3, on LacNAc with spacer Sp0.</p></div>
+<section id="research" class="research" aria-labelledby="research-title">
+  <h2 id="research-title">The research behind the workbench</h2>
+  <p>Two reproducible studies from Samanyu Misra’s follow-up to a high-school peptide-docking project.</p>
+  <div class="research-grid">
+    <article class="research-card">
+      <h3>Matched glycan array</h3>
+      <p>How many printed glycans isolate sialic acid identity while holding the linkage, scaffold and spacer fixed?</p>
+      <dl class="stats"><div><dt>Glycans screened</dt><dd>611</dd></div><div><dt>Exact pairs</dt><dd>8</dd></div><div><dt>Primary pairs</dt><dd>3</dd></div></dl>
+      <a href="#explorer">Explore published pairs ↓</a>
+    </article>
+    <article class="research-card">
+      <h3>Wild type vs. N11S</h3>
+      <p>Across 15 matched Vina comparisons, the median mutation-associated Neu5Gc selectivity shift was −0.006. The pattern depended on the scoring function.</p>
+      <figure class="figure"><img src="peptide-docking.png" alt="Docking result distributions for both peptides, and selectivity shifts by scoring and search settings" width="2280" height="1102" loading="lazy"></figure>
+      <a href="https://github.com/Sam2216/glycan-selectivity/blob/main/docs/peptide-docking.md">Read the docking study ↗</a>
+    </article>
+  </div>
+  <div class="finding" aria-labelledby="finding">
+    <div><h3 id="finding">Linkage control</h3>
+    <p>SNA.V scored α2–6 higher than α2–3 in 11 of 11 unflagged linkage pairs. On LacNAc–Sp0, the direction held for Neu5Ac and Neu5Gc.</p></div>
+    <div><dl class="effects"><div><dt>Neu5Ac</dt><dd>+9.60</dd></div><div><dt>Neu5Gc</dt><dd>+6.57</dd></div></dl><p class="caption">SNA.V array Z-score shift, α2–6 minus α2–3, on LacNAc–Sp0.</p></div>
+  </div>
 </section>
-<section id="explorer" aria-labelledby="explorer-title">
-  <h2 id="explorer-title">Inspect the matched pairs</h2>
+<section id="explorer" class="data-section" aria-labelledby="explorer-title">
+  <h2 id="explorer-title">Published pair explorer</h2>
   <p>Switch lectins and eligibility rules to see which glycans drive each comparison.</p>
   <div class="controls">
     <label>Lectin <select id="lectin"><option>SNA.V</option><option>MAL.I.V</option><option>MAL.I.E</option><option>MAL.II.V</option><option>LFA</option><option>AAL.V</option></select></label>
@@ -104,7 +163,7 @@ footer {padding:1.7rem 0 2.5rem; font-size:.92rem}
     <tbody id="pairs"></tbody></table>
   </div>
 </section>
-<section id="sensitivity" aria-labelledby="sensitivity-title">
+<section id="sensitivity" class="data-section" aria-labelledby="sensitivity-title">
   <h2 id="sensitivity-title">Change the inclusion rule</h2>
   <p>Median paired ΔZ (Neu5Gc minus Neu5Ac) across the pairs in each panel.</p>
   <div class="table" tabindex="0" role="region" aria-label="Sensitivity results">
@@ -114,7 +173,7 @@ footer {padding:1.7rem 0 2.5rem; font-size:.92rem}
 </section>
 </main>
 <footer class="wrap">
-  <p>Data derived from Bojar et al., Table S5. The original supplement is licensed CC BY-NC 4.0. <a href="https://doi.org/10.1021/acschembio.1c00689.s006">Data and attribution</a></p>
+  <p>Published array results derived from Bojar et al., Table S5. The original supplement is licensed CC BY-NC 4.0. <a href="https://doi.org/10.1021/acschembio.1c00689.s006">Data and attribution</a></p>
 </footer>
 <script type="application/json" id="data">[{"lectin":"SNA.V","gc_id":282,"ac_id":250,"linkage":"a2-3","status":"source-flagged","expected_ac_structure":"Neu5Aca2-3Galb1-3GlcNAcb-Sp0","ac_z":-0.5230272244088117,"gc_z":-0.48598061361458045,"delta_z":0.037046610794231216},{"lectin":"MAL.I.V","gc_id":282,"ac_id":250,"linkage":"a2-3","status":"source-flagged","expected_ac_structure":"Neu5Aca2-3Galb1-3GlcNAcb-Sp0","ac_z":-0.4361559241864406,"gc_z":-0.43878981760747277,"delta_z":-0.002633893421032152},{"lectin":"MAL.I.E","gc_id":282,"ac_id":250,"linkage":"a2-3","status":"source-flagged","expected_ac_structure":"Neu5Aca2-3Galb1-3GlcNAcb-Sp0","ac_z":-0.3174610852261422,"gc_z":-0.3001206260097602,"delta_z":0.017340459216381998},{"lectin":"MAL.II.V","gc_id":282,"ac_id":250,"linkage":"a2-3","status":"source-flagged","expected_ac_structure":"Neu5Aca2-3Galb1-3GlcNAcb-Sp0","ac_z":-0.36503085124777623,"gc_z":-0.33964637977730194,"delta_z":0.02538447147047429},{"lectin":"LFA","gc_id":282,"ac_id":250,"linkage":"a2-3","status":"source-flagged","expected_ac_structure":"Neu5Aca2-3Galb1-3GlcNAcb-Sp0","ac_z":-0.13092970487344413,"gc_z":-0.3644468665355523,"delta_z":-0.23351716166210817},{"lectin":"AAL.V","gc_id":282,"ac_id":250,"linkage":"a2-3","status":"source-flagged","expected_ac_structure":"Neu5Aca2-3Galb1-3GlcNAcb-Sp0","ac_z":-1.0021119814518418,"gc_z":-0.9946089059820583,"delta_z":0.00750307546978346},{"lectin":"SNA.V","gc_id":283,"ac_id":255,"linkage":"a2-3","status":"primary","expected_ac_structure":"Neu5Aca2-3Galb1-4(Fuca1-3)GlcNAcb-Sp0","ac_z":-0.490017733997328,"gc_z":-0.5154467343937914,"delta_z":-0.025429000396463397},{"lectin":"MAL.I.V","gc_id":283,"ac_id":255,"linkage":"a2-3","status":"primary","expected_ac_structure":"Neu5Aca2-3Galb1-4(Fuca1-3)GlcNAcb-Sp0","ac_z":-0.21392778702282053,"gc_z":-0.4451784619641498,"delta_z":-0.23125067494132925},{"lectin":"MAL.I.E","gc_id":283,"ac_id":255,"linkage":"a2-3","status":"primary","expected_ac_structure":"Neu5Aca2-3Galb1-4(Fuca1-3)GlcNAcb-Sp0","ac_z":-0.3054057972421742,"gc_z":-0.2874562867197671,"delta_z":0.01794951052240712},{"lectin":"MAL.II.V","gc_id":283,"ac_id":255,"linkage":"a2-3","status":"primary","expected_ac_structure":"Neu5Aca2-3Galb1-4(Fuca1-3)GlcNAcb-Sp0","ac_z":-0.3672126705510701,"gc_z":-0.378560039962781,"delta_z":-0.011347369411710884},{"lectin":"LFA","gc_id":283,"ac_id":255,"linkage":"a2-3","status":"primary","expected_ac_structure":"Neu5Aca2-3Galb1-4(Fuca1-3)GlcNAcb-Sp0","ac_z":-0.14507416090833697,"gc_z":-0.37846415483106916,"delta_z":-0.2333899939227322},{"lectin":"AAL.V","gc_id":283,"ac_id":255,"linkage":"a2-3","status":"primary","expected_ac_structure":"Neu5Aca2-3Galb1-4(Fuca1-3)GlcNAcb-Sp0","ac_z":2.1671283042182883,"gc_z":2.4250526653638182,"delta_z":0.25792436114552997},{"lectin":"SNA.V","gc_id":284,"ac_id":260,"linkage":"a2-3","status":"primary","expected_ac_structure":"Neu5Aca2-3Galb1-4GlcNAcb-Sp0","ac_z":-0.4905782126897764,"gc_z":-0.4964898325310382,"delta_z":-0.0059116198412617615},{"lectin":"MAL.I.V","gc_id":284,"ac_id":260,"linkage":"a2-3","status":"primary","expected_ac_structure":"Neu5Aca2-3Galb1-4GlcNAcb-Sp0","ac_z":2.5239486997969984,"gc_z":3.014504933198719,"delta_z":0.4905562334017204},{"lectin":"MAL.I.E","gc_id":284,"ac_id":260,"linkage":"a2-3","status":"primary","expected_ac_structure":"Neu5Aca2-3Galb1-4GlcNAcb-Sp0","ac_z":-0.36569772345368073,"gc_z":-0.32261754643105245,"delta_z":0.043080177022628285},{"lectin":"MAL.II.V","gc_id":284,"ac_id":260,"linkage":"a2-3","status":"primary","expected_ac_structure":"Neu5Aca2-3Galb1-4GlcNAcb-Sp0","ac_z":-0.11147388498319902,"gc_z":-0.3784844054008692,"delta_z":-0.26701052041767015},{"lectin":"LFA","gc_id":284,"ac_id":260,"linkage":"a2-3","status":"primary","expected_ac_structure":"Neu5Aca2-3Galb1-4GlcNAcb-Sp0","ac_z":-0.366994160739079,"gc_z":-0.3635239760226369,"delta_z":0.0034701847164420596},{"lectin":"AAL.V","gc_id":284,"ac_id":260,"linkage":"a2-3","status":"primary","expected_ac_structure":"Neu5Aca2-3Galb1-4GlcNAcb-Sp0","ac_z":-0.9703447624904029,"gc_z":-0.9961034815492404,"delta_z":-0.02575871905883753},{"lectin":"SNA.V","gc_id":285,"ac_id":264,"linkage":"a2-3","status":"source-flagged","expected_ac_structure":"Neu5Aca2-3Galb1-4Glcb-Sp0","ac_z":-0.48419238930969777,"gc_z":-0.49198381262556806,"delta_z":-0.007791423315870294},{"lectin":"MAL.I.V","gc_id":285,"ac_id":264,"linkage":"a2-3","status":"source-flagged","expected_ac_structure":"Neu5Aca2-3Galb1-4Glcb-Sp0","ac_z":2.2073627998187155,"gc_z":0.3934686092971739,"delta_z":-1.8138941905215415},{"lectin":"MAL.I.E","gc_id":285,"ac_id":264,"linkage":"a2-3","status":"source-flagged","expected_ac_structure":"Neu5Aca2-3Galb1-4Glcb-Sp0","ac_z":-0.08411132599961933,"gc_z":-0.3083985450306715,"delta_z":-0.22428721903105214},{"lectin":"MAL.II.V","gc_id":285,"ac_id":264,"linkage":"a2-3","status":"source-flagged","expected_ac_structure":"Neu5Aca2-3Galb1-4Glcb-Sp0","ac_z":-0.275027540995614,"gc_z":-0.31719445006034497,"delta_z":-0.04216690906473097},{"lectin":"LFA","gc_id":285,"ac_id":264,"linkage":"a2-3","status":"source-flagged","expected_ac_structure":"Neu5Aca2-3Galb1-4Glcb-Sp0","ac_z":-0.12575808406012887,"gc_z":-0.08196141007904606,"delta_z":0.043796673981082807},{"lectin":"AAL.V","gc_id":285,"ac_id":264,"linkage":"a2-3","status":"source-flagged","expected_ac_structure":"Neu5Aca2-3Galb1-4Glcb-Sp0","ac_z":-0.9938315819153172,"gc_z":-0.9890347280983214,"delta_z":0.004796853816995794},{"lectin":"SNA.V","gc_id":287,"ac_id":269,"linkage":"a2-6","status":"primary","expected_ac_structure":"Neu5Aca2-6Galb1-4GlcNAcb-Sp0","ac_z":9.113776644465892,"gc_z":6.068707332627497,"delta_z":-3.045069311838395},{"lectin":"MAL.I.V","gc_id":287,"ac_id":269,"linkage":"a2-6","status":"primary","expected_ac_structure":"Neu5Aca2-6Galb1-4GlcNAcb-Sp0","ac_z":-0.45160473761609876,"gc_z":-0.42480510708737024,"delta_z":0.026799630528728524},{"lectin":"MAL.I.E","gc_id":287,"ac_id":269,"linkage":"a2-6","status":"primary","expected_ac_structure":"Neu5Aca2-6Galb1-4GlcNAcb-Sp0","ac_z":-0.31413488323199945,"gc_z":-0.317600081648937,"delta_z":-0.0034651984169375427},{"lectin":"MAL.II.V","gc_id":287,"ac_id":269,"linkage":"a2-6","status":"primary","expected_ac_structure":"Neu5Aca2-6Galb1-4GlcNAcb-Sp0","ac_z":-0.3238182925936189,"gc_z":-0.3435350627584133,"delta_z":-0.019716770164794395},{"lectin":"LFA","gc_id":287,"ac_id":269,"linkage":"a2-6","status":"primary","expected_ac_structure":"Neu5Aca2-6Galb1-4GlcNAcb-Sp0","ac_z":-0.15985775487512532,"gc_z":-0.24852809341695548,"delta_z":-0.08867033854183015},{"lectin":"AAL.V","gc_id":287,"ac_id":269,"linkage":"a2-6","status":"primary","expected_ac_structure":"Neu5Aca2-6Galb1-4GlcNAcb-Sp0","ac_z":-0.9935318509378301,"gc_z":-0.9938681642219152,"delta_z":-0.00033631328408501027},{"lectin":"SNA.V","gc_id":288,"ac_id":9,"linkage":"a-spacer","status":"source-flagged","expected_ac_structure":"Neu5Aca-Sp8","ac_z":-0.5177171560003759,"gc_z":-0.4893392868760473,"delta_z":0.02837786912432866},{"lectin":"MAL.I.V","gc_id":288,"ac_id":9,"linkage":"a-spacer","status":"source-flagged","expected_ac_structure":"Neu5Aca-Sp8","ac_z":-0.44029483942901404,"gc_z":-0.39643116760183,"delta_z":0.043863671827184036},{"lectin":"MAL.I.E","gc_id":288,"ac_id":9,"linkage":"a-spacer","status":"source-flagged","expected_ac_structure":"Neu5Aca-Sp8","ac_z":-0.15341666547342037,"gc_z":-0.29794804915921813,"delta_z":-0.14453138368579777},{"lectin":"MAL.II.V","gc_id":288,"ac_id":9,"linkage":"a-spacer","status":"source-flagged","expected_ac_structure":"Neu5Aca-Sp8","ac_z":-0.39234060395714954,"gc_z":-0.31454739080308336,"delta_z":0.07779321315406618},{"lectin":"LFA","gc_id":288,"ac_id":9,"linkage":"a-spacer","status":"source-flagged","expected_ac_structure":"Neu5Aca-Sp8","ac_z":-0.3826818433390973,"gc_z":-0.31380923524647747,"delta_z":0.06887260809261986},{"lectin":"AAL.V","gc_id":288,"ac_id":9,"linkage":"a-spacer","status":"source-flagged","expected_ac_structure":"Neu5Aca-Sp8","ac_z":-0.9911395613603766,"gc_z":-0.988805604238034,"delta_z":0.0023339571223426336},{"lectin":"SNA.V","gc_id":553,"ac_id":554,"linkage":"a2-8","status":"additional-sialic-acid","expected_ac_structure":"Neu5Aca2-8Neu5Gca2-3Galb1-4GlcNAc-Sp0","ac_z":-0.5349923174287631,"gc_z":-0.5230771438281966,"delta_z":0.011915173600566487},{"lectin":"MAL.I.V","gc_id":553,"ac_id":554,"linkage":"a2-8","status":"additional-sialic-acid","expected_ac_structure":"Neu5Aca2-8Neu5Gca2-3Galb1-4GlcNAc-Sp0","ac_z":3.728879615693994,"gc_z":3.6549275015135962,"delta_z":-0.07395211418039782},{"lectin":"MAL.I.E","gc_id":553,"ac_id":554,"linkage":"a2-8","status":"additional-sialic-acid","expected_ac_structure":"Neu5Aca2-8Neu5Gca2-3Galb1-4GlcNAc-Sp0","ac_z":-0.3086918956769025,"gc_z":-0.32593666724546405,"delta_z":-0.01724477156856158},{"lectin":"MAL.II.V","gc_id":553,"ac_id":554,"linkage":"a2-8","status":"additional-sialic-acid","expected_ac_structure":"Neu5Aca2-8Neu5Gca2-3Galb1-4GlcNAc-Sp0","ac_z":-0.3430758540011841,"gc_z":-0.4004449950139687,"delta_z":-0.057369141012784564},{"lectin":"LFA","gc_id":553,"ac_id":554,"linkage":"a2-8","status":"additional-sialic-acid","expected_ac_structure":"Neu5Aca2-8Neu5Gca2-3Galb1-4GlcNAc-Sp0","ac_z":-0.3809300525072707,"gc_z":-0.3029649581578421,"delta_z":0.07796509434942861},{"lectin":"AAL.V","gc_id":553,"ac_id":554,"linkage":"a2-8","status":"additional-sialic-acid","expected_ac_structure":"Neu5Aca2-8Neu5Gca2-3Galb1-4GlcNAc-Sp0","ac_z":-0.9952100313933936,"gc_z":-0.9993142406607745,"delta_z":-0.004104209267380865},{"lectin":"SNA.V","gc_id":555,"ac_id":558,"linkage":"a2-8","status":"additional-sialic-acid","expected_ac_structure":"Neu5Aca2-8Neu5Aca2-3Galb1-4GlcNAc-Sp0","ac_z":-0.5009041200549547,"gc_z":-0.5300764263627774,"delta_z":-0.02917230630782275},{"lectin":"MAL.I.V","gc_id":555,"ac_id":558,"linkage":"a2-8","status":"additional-sialic-acid","expected_ac_structure":"Neu5Aca2-8Neu5Aca2-3Galb1-4GlcNAc-Sp0","ac_z":2.1139827235368,"gc_z":2.0151296114049337,"delta_z":-0.0988531121318661},{"lectin":"MAL.I.E","gc_id":555,"ac_id":558,"linkage":"a2-8","status":"additional-sialic-acid","expected_ac_structure":"Neu5Aca2-8Neu5Aca2-3Galb1-4GlcNAc-Sp0","ac_z":-0.17217988851698193,"gc_z":-0.3096738235525257,"delta_z":-0.13749393503554377},{"lectin":"MAL.II.V","gc_id":555,"ac_id":558,"linkage":"a2-8","status":"additional-sialic-acid","expected_ac_structure":"Neu5Aca2-8Neu5Aca2-3Galb1-4GlcNAc-Sp0","ac_z":-0.3739179569694624,"gc_z":-0.43166289705679645,"delta_z":-0.05774494008733405},{"lectin":"LFA","gc_id":555,"ac_id":558,"linkage":"a2-8","status":"additional-sialic-acid","expected_ac_structure":"Neu5Aca2-8Neu5Aca2-3Galb1-4GlcNAc-Sp0","ac_z":-0.3594028195856856,"gc_z":-0.3136570900755608,"delta_z":0.04574572951012479},{"lectin":"AAL.V","gc_id":555,"ac_id":558,"linkage":"a2-8","status":"additional-sialic-acid","expected_ac_structure":"Neu5Aca2-8Neu5Aca2-3Galb1-4GlcNAc-Sp0","ac_z":-0.9942911852103405,"gc_z":-0.9968753345394323,"delta_z":-0.0025841493290917894}]</script>
 <script>

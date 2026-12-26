@@ -2,9 +2,13 @@
 
 Can a glycan-binding reagent distinguish Neu5Gc from Neu5Ac when the rest of the glycan stays fixed? This project uses published microarray measurements to identify where that comparison is possible and what changes when the sialic-acid linkage changes instead.
 
-[Interactive report](https://sam2216.github.io/glycan-selectivity/) · [Research brief](docs/research-brief.md) · [Reproduce the analysis](#reproduce) · [Pair audit](results/pair_audit.csv) · [Product hypothesis](docs/product-hypothesis.md)
+[Live project](https://sam2216.github.io/glycan-selectivity/) · [Assay workbench](https://sam2216.github.io/glycan-selectivity/workbench.html) · [Research brief](docs/research-brief.md) · [Reproduce the analysis](#reproduce) · [Pair audit](results/pair_audit.csv) · [Product hypothesis](docs/product-hypothesis.md)
 
 ![Two matched-pair analyses of SNA.V. The α2–6 scores are higher than the corresponding α2–3 scores in every eligible linkage pair.](docs/sna-matched-pairs.png)
+
+## Assay workbench
+
+Load a synthetic example or an authorized assay CSV, check where a Neu5Ac or Neu5Gc control is missing, and download the audit with source line numbers. The workbench matches on run, reagent, condition, scaffold, linkage, spacer and signal unit. It reads user data locally in the tab. [Workbench guide](docs/workbench-guide.md) · [BME pilot plan](docs/product-hypothesis.md)
 
 ## N11S docking follow-up
 

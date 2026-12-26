@@ -1,11 +1,29 @@
-# Product hypothesis for research assay teams
+# BME assay review pilot
 
-**Customer.** A glycan core facility, biotechnology discovery team or assay CRO that receives binding panels with varying glycan names, controls, vendor formats and presentation metadata.
+## First customer and job
 
-**Workflow.** A researcher uploads their own results and an array manifest. The tool finds interpretable matched controls, flags missing comparators, and exports a source-linked record of each specificity claim. The current demo covers one published workbook and illustrates the comparison workflow.
+Start with a glycomics core or a small biotech assay team comparing a glycan-binding reagent across closely related targets. The buyer is the assay lead. The first user is the analyst who currently reconstructs matched controls across spreadsheets, reagent lots and array designs.
 
-**Early customer evidence.** Ask two or three assay teams to bring a de-identified or public example. Watch how each analyst checks one selectivity claim today. Record the steps, rework and controls that were hard to locate. The first pilot should compare the time to produce an auditable report, agreement with expert annotations and the frequency of unresolved structural matches. Those measures can establish whether the tool helps before building integrations.
+The deliverable is a source-linked audit showing which comparisons are supported, what is missing, and which fields need reconciliation. The [workbench](https://sam2216.github.io/glycan-selectivity/workbench.html) demonstrates this with synthetic inputs and also accepts a normalized CSV. It targets a glycan assay niche where the six measurement-context fields and units have to agree across two identities.
 
-**First paid use case to test.** A fixed-scope report for a research reagent team reviewing a glycan array or comparing two assay formats. Use customer-authorized or commercially cleared measurements. A later product can support canonical structure matching, more input formats and repeatable cross-run quality review if pilots show demand.
+## Design-partner pilot
 
-**Decision points.** Advance if multiple teams have the recurring problem, an approved input source and expert agreement on the report. If reports are useful only for occasional runs or normalization requires extensive manual chemistry review, assess a service model before making a software product. Commercial reuse of the demo supplement requires separate rights. [Benchmark data terms](https://doi.org/10.1021/acschembio.1c00689.s006)
+| Stage | Work | Evidence to collect |
+| --- | --- | --- |
+| Qualify | Ask an assay lead for one recurring review, their current decision, and an approved normalized export | Existing workflow, review frequency, and analyst time |
+| Compare | Have an analyst and the workbench independently audit the same approved tables | Agreement on eligible pairs, missing controls and duplicates, with disagreements adjudicated by an assay scientist |
+| Deliver | Return a source-linked CSV and a brief note on which conclusions the data supports | Time to produce the audit, rework, decisions changed, and whether another run would use it |
+| Charge | Offer a fixed-scope audit or a repeatable reporting pilot if the comparisons show value | A purchaser willing to pay for a concrete output and return for a second run |
+
+An early benchmark could target exact agreement on an expert-labeled set of known matches and exclusions, a reduction in review time, and zero silent merges when assay conditions differ. Agree on the acceptance criteria with the design partner before reviewing results. The demo has no recorded customers, paid deployments or assay validation.
+
+## Growth path
+
+1. Add import mappings for the first repeated instrument export. Track schema versions and keep raw and normalized fields traceable.
+2. Add structure normalization only after collecting an expert-reviewed set of equivalent and misleading labels. If learned matching is useful, rank candidate matches and send uncertain cases for review. Test precision and recall on held-out laboratories or assay panels, with the exact matcher as a baseline.
+3. Add deployment controls only when design partners require them. Establish usage agreements, audit-log retention, access control and customer-specific deployment requirements before handling sensitive data.
+4. Broaden to a second matched-control assay family only when the workflow and buyer recur.
+
+## Commercial scope
+
+A paid pilot can use customer-authorized or commercially cleared measurements. The separately published Bojar et al. supplement used by the academic benchmark is distributed under CC BY-NC 4.0. Use the synthetic demo for prospective customer walkthroughs. For a sale, license or equity arrangement, confirm the rights you can transfer and get qualified advice on the proposed terms. Buyer interest, recurring use and defensible data access are evidence of business value. [Benchmark data terms](https://doi.org/10.1021/acschembio.1c00689.s006) · [CC license](https://creativecommons.org/licenses/by-nc/4.0/)

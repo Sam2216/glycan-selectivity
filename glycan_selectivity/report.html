@@ -3,90 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A matched-pair analysis of Neu5Gc and Neu5Ac recognition in published glycan array data.">
+<meta name="description" content="Audit matched glycan assay controls and explore reproducible Neu5Gc selectivity research.">
 <title>Glycan Selectivity</title>
 <style>
 :root {
-  color-scheme: light;
-  --ink:#142a27; --muted:#435b55; --paper:#f6f8f3; --white:#fff;
-  --line:#d6e1d9; --accent:#0c6654; --ac:#395c9b; --gc:#08705c;
-  font-family:system-ui,sans-serif; color:var(--ink); background:var(--paper);
+  color-scheme:light;
+  --ink:#102927; --muted:#4a625d; --paper:#f4f7f4; --white:#fff;
+  --line:#d7e4dd; --accent:#006754; --ac:#395c9b; --gc:#08705c;
+  --dark:#102a27; --mint:#9ce4c1;
+  font:100%/1.55 system-ui,sans-serif; color:var(--ink); background:var(--paper);
 }
 * {box-sizing:border-box}
-body {margin:0; line-height:1.55}
-a {color:var(--accent); text-underline-offset:3px}
-a:focus-visible, select:focus-visible {outline:3px solid #1b8a76; outline-offset:3px}
-.wrap {width:min(100% - 2.5rem, 65rem); margin:auto}
-header {background:#e8f0e8; padding:3.2rem 0 2.8rem; border-bottom:1px solid var(--line)}
-nav {display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; margin-bottom:2rem}
-nav strong {letter-spacing:.03em}
-.links {display:flex; gap:1.2rem; flex-wrap:wrap}
-h1,h2 {font-family:Georgia,serif; margin:0; line-height:1.07; letter-spacing:-.028em}
-h1 {font-size:clamp(2.7rem,7vw,5.4rem); max-width:50rem}
-h2 {font-size:clamp(1.85rem,4vw,2.7rem)}
+body {margin:0}
+a {color:var(--accent);text-underline-offset:.23em}
+a:focus-visible,select:focus-visible,[tabindex]:focus-visible {outline:3px solid #22836b;outline-offset:4px}
+.wrap {width:min(92%,72rem);margin:auto}
+header {background:var(--dark);color:#f3fff8}
+nav {min-height:4.4rem;border-bottom:1px solid #38534c;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.7rem}
+nav a {color:#d9eee3;text-decoration:none}
+nav a:hover {text-decoration:underline}
+.brand {display:inline-flex;align-items:center;gap:.65rem;font-weight:700}
+.mark {width:1.7rem;height:1.7rem;display:flex;align-items:center;justify-content:center;gap:2px;background:var(--mint);border-radius:6px}
+.mark i {width:3px;height:9px;border-radius:2px;background:var(--dark);transform:rotate(30deg)}
+.mark i:nth-child(2) {height:14px}
+.links {display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.9rem}
+h1,h2 {font-family:Georgia,serif;margin:0;line-height:1.05;letter-spacing:-.045em}
+h1 {font-size:clamp(2.75rem,6.2vw,5.35rem);max-width:43rem}
+h2 {font-size:clamp(2rem,4vw,3.2rem)}
+h3 {line-height:1.2;margin:0;letter-spacing:-.03em;font-size:1.25rem}
 p {margin:.65rem 0 0}
-.intro {font-size:1.18rem; max-width:47rem; color:var(--muted)}
-.stats {display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin:2rem 0 0}
-.stats div {border-top:1px solid #b4c9bd; padding-top:.6rem}
-dt {color:var(--muted); font-size:.9rem}
-dd {font:2.1rem Georgia,serif; margin:0}
-section {padding:2.5rem 0; border-bottom:1px solid var(--line)}
-.finding {display:grid; grid-template-columns:1.5fr 1fr; gap:2rem; align-items:center}
+.hero {display:grid;grid-template-columns:1.18fr .82fr;align-items:center;gap:clamp(1.25rem,5vw,5rem);padding:clamp(2.8rem,7vw,6rem) 0}
+.intro {font-size:clamp(1rem,1.8vw,1.19rem);max-width:36rem;color:#c3dcd0;margin-top:1.2rem}
+.actions {display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem;margin-top:1.75rem}
+.cta {display:inline-block;border-radius:.5rem;background:var(--mint);color:#12332b;padding:.75rem 1rem;font-weight:720;text-decoration:none}
+.cta:hover {background:#bef1d8}
+.actions a:not(.cta) {color:#d9eee3}
+.preview {background:#193833;border:1px solid #507169;border-radius:1rem;padding:1.15rem;box-shadow:0 18px 32px #091c194c;min-width:0}
+.preview-head {display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;border-bottom:1px solid #41635a;padding-bottom:.8rem;flex-wrap:wrap}
+.preview-head strong {font-size:1.04rem}
+.preview-head span {color:#b9d5c9;font-size:.78rem}
+.preview-metrics {margin:1rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.preview-metrics div {background:#244840;border-radius:.45rem;padding:.5rem .65rem}
+.preview-metrics dt {color:#c4dfd3;font-size:.75rem}
+.preview-metrics dd {margin:0;font:1.75rem/1.1 Georgia,serif;color:#edfef5}
+.preview-rows {list-style:none;padding:0;margin:0;font-size:.83rem}
+.preview-rows li {display:flex;justify-content:space-between;gap:.6rem;padding:.58rem 0;border-top:1px solid #41635a}
+.preview-rows strong {color:#a6edc7;text-align:right}
+.preview-rows .pending {color:#ffca90}
+.research {padding:3.3rem 0 2.6rem;border-bottom:1px solid var(--line)}
+.research > p {max-width:44rem;color:var(--muted)}
+.research-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.55rem}
+.research-card {background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:1.25rem}
+.research-card p {color:var(--muted);font-size:.92rem}
+.research-card a {display:inline-block;margin-top:.8rem;font-size:.9rem;font-weight:650}
+.figure {margin:.85rem 0 .5rem}
+.figure img {display:block;width:100%;height:auto}
+.stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.stats div {border-top:1px solid var(--line);padding-top:.6rem}
+dt {color:var(--muted);font-size:.84rem}
+dd {font:1.95rem Georgia,serif;margin:0}
+.finding {display:grid;grid-template-columns:1.5fr 1fr;gap:1.5rem;align-items:center;padding:1.4rem 0}
 .finding p {max-width:37rem}
-.effects {display:grid; grid-template-columns:1fr 1fr; gap:.75rem}
-.effects div {background:var(--white); border:1px solid var(--line); border-radius:.55rem; padding:.85rem}
-.effects dd {font-size:1.7rem}
-.caption,.muted {font-size:.9rem;color:var(--muted)}
-.controls {display:flex; gap:1rem; flex-wrap:wrap; margin:1.4rem 0 1rem}
-label {display:grid;gap:.3rem; font-weight:650; font-size:.9rem}
-select {font:inherit; padding:.55rem 2.2rem .55rem .65rem; max-width:100%; color:var(--ink); background:var(--white); border:1px solid #9bb7aa; border-radius:.35rem}
-.table {overflow-x:auto; margin-top:1rem; border:1px solid var(--line); border-radius:.55rem; background:var(--white)}
-table {border-collapse:collapse; text-align:left; width:100%; font-size:.9rem; font-variant-numeric:tabular-nums}
-th,td {padding:.67rem .8rem; border-bottom:1px solid var(--line)}
-thead {background:#eef4ee}
+.effects {display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0}
+.effects div {background:#e7f2eb;border:1px solid var(--line);border-radius:.55rem;padding:.7rem}
+.effects dd {font-size:1.6rem}
+.caption,.muted {font-size:.88rem;color:var(--muted)}
+.data-section {padding:2.55rem 0;border-bottom:1px solid var(--line)}
+.controls {display:flex;gap:1rem;flex-wrap:wrap;margin:1.25rem 0 1rem}
+label {display:grid;gap:.3rem;font-weight:650;font-size:.9rem}
+select {font:inherit;padding:.55rem 2.2rem .55rem .65rem;max-width:100%;color:var(--ink);background:var(--white);border:1px solid #9bb7aa;border-radius:.35rem}
+.table {overflow-x:auto;margin-top:1rem;border:1px solid var(--line);border-radius:.6rem;background:var(--white)}
+table {border-collapse:collapse;text-align:left;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td {padding:.67rem .8rem;border-bottom:1px solid var(--line)}
+thead {background:#edf3ee}
 tbody tr:last-child>* {border-bottom:0}
 .num {text-align:right;white-space:nowrap}
-.structure {font-family:ui-monospace,monospace; overflow-wrap:anywhere; min-width:15rem}
+.structure {font-family:ui-monospace,monospace;overflow-wrap:anywhere;min-width:15rem}
 .plot {min-width:11rem}
-.track {height:1.7rem; position:relative; background:#edf2ee; border-radius:.3rem}
-.zero,.join,.dot {position:absolute; top:50%; transform:translate(-50%,-50%)}
-.zero {border-left:1px dashed #667c70; height:100%}
-.join {height:2px; background:#668179; transform:translateY(-50%)}
-.dot {width:.61rem; height:.61rem; border-radius:50%; background:var(--ac)}
-.dot.gc {border-radius:0; transform:translate(-50%,-50%) rotate(45deg); background:var(--gc)}
+.track {height:1.7rem;position:relative;background:#edf2ee;border-radius:.3rem}
+.zero,.join,.dot {position:absolute;top:50%;transform:translate(-50%,-50%)}
+.zero {border-left:1px dashed #667c70;height:100%}
+.join {height:2px;background:#668179;transform:translateY(-50%)}
+.dot {width:.61rem;height:.61rem;border-radius:50%;background:var(--ac)}
+.dot.gc {border-radius:0;transform:translate(-50%,-50%) rotate(45deg);background:var(--gc)}
 .dot.ac {margin-top:-.21rem}
 .dot.gc {margin-top:.21rem}
-.legend {display:flex; flex-wrap:wrap; gap:1rem; margin:.5rem 0; color:var(--muted); font-size:.85rem}
-.ac-text {color:var(--ac)} .gc-text {color:var(--gc)}
-footer {padding:1.7rem 0 2.5rem; font-size:.92rem}
-@media (max-width:670px) {
-  .finding {grid-template-columns:1fr;gap:.9rem}
-  header {padding-top:1.8rem}
-  .stats {gap:.8rem}
-}
+.legend {display:flex;flex-wrap:wrap;gap:1rem;margin:.5rem 0;color:var(--muted);font-size:.85rem}
+.ac-text {color:var(--ac)}.gc-text {color:var(--gc)}
+footer {padding:1.7rem 0 2.5rem;font-size:.88rem;color:var(--muted)}
+@media (max-width:790px) {.hero,.finding {grid-template-columns:1fr}.preview {max-width:37rem}}
+@media (max-width:600px) {.research-grid {grid-template-columns:1fr}.links {gap:.65rem}.hero {padding-top:2rem}.preview {padding:.8rem}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <nav aria-label="Project"><strong>Glycan Selectivity</strong><div class="links"><a href="#explorer">Pair explorer</a><a href="#sensitivity">Sensitivity</a><a href="https://github.com/Sam2216/glycan-selectivity/blob/main/docs/peptide-docking.md">N11S study</a><a href="https://github.com/Sam2216/glycan-selectivity">Code</a></div></nav>
-    <h1>What changes when Neu5Ac becomes Neu5Gc?</h1>
-    <p class="intro">A matched-pair reanalysis of published lectin microarrays. Each comparison changes one sialic acid identity while holding the printed glycan structure and spacer fixed.</p>
-    <dl class="stats">
-      <div><dt>Glycans screened</dt><dd>{{GLYCANS}}</dd></div>
-      <div><dt>Exact terminal swaps</dt><dd>{{EXACT}}</dd></div>
-      <div><dt>Primary pairs</dt><dd>{{PRIMARY}}</dd></div>
-    </dl>
+    <nav aria-label="Main">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Glycan Selectivity</a>
+      <div class="links"><a href="workbench.html">Workbench</a><a href="#research">Research</a><a href="https://github.com/Sam2216/glycan-selectivity">GitHub ↗</a></div>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Audit glycan assay controls.</h1>
+        <p class="intro">See which Neu5Ac and Neu5Gc measurements can be compared, which controls are missing, and which rows support each result.</p>
+        <div class="actions"><a class="cta" href="workbench.html">Open assay workbench →</a><a href="#research">Explore the research ↓</a></div>
+      </div>
+      <div class="preview" aria-label="Synthetic audit preview">
+        <div class="preview-head"><strong>Control coverage</strong><span>Synthetic example</span></div>
+        <dl class="preview-metrics"><div><dt>Matched</dt><dd>4</dd></div><div><dt>Missing</dt><dd>2</dd></div><div><dt>Duplicate</dt><dd>1</dd></div></dl>
+        <ul class="preview-rows">
+          <li><span>LacNAc · α2–3 · Sp0</span><strong>+28 RFU</strong></li>
+          <li><span>LacNAc · α2–6 · Sp0</span><strong>−120 RFU</strong></li>
+          <li><span>Lactose · α2–3 · Sp0</span><strong class="pending">Missing Neu5Ac</strong></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </header>
 <main class="wrap">
-<section class="finding" aria-labelledby="finding">
-  <div><h2 id="finding">Linkage is a strong control</h2>
-  <p>SNA.V scored α2–6 higher than α2–3 in {{LINKAGE_POSITIVE}} of {{LINKAGE_PAIRS}} unflagged linkage pairs. On the one LacNAc scaffold with both sialic acids at both linkages, that direction held for Neu5Ac and Neu5Gc.</p></div>
-  <div><dl class="effects"><div><dt>Neu5Ac</dt><dd>{{AC_LINKAGE}}</dd></div><div><dt>Neu5Gc</dt><dd>{{GC_LINKAGE}}</dd></div></dl><p class="caption">SNA.V array score shift, α2–6 minus α2–3, on LacNAc with spacer Sp0.</p></div>
+<section id="research" class="research" aria-labelledby="research-title">
+  <h2 id="research-title">The research behind the workbench</h2>
+  <p>Two reproducible studies from Samanyu Misra’s follow-up to a high-school peptide-docking project.</p>
+  <div class="research-grid">
+    <article class="research-card">
+      <h3>Matched glycan array</h3>
+      <p>How many printed glycans isolate sialic acid identity while holding the linkage, scaffold and spacer fixed?</p>
+      <dl class="stats"><div><dt>Glycans screened</dt><dd>{{GLYCANS}}</dd></div><div><dt>Exact pairs</dt><dd>{{EXACT}}</dd></div><div><dt>Primary pairs</dt><dd>{{PRIMARY}}</dd></div></dl>
+      <a href="#explorer">Explore published pairs ↓</a>
+    </article>
+    <article class="research-card">
+      <h3>Wild type vs. N11S</h3>
+      <p>Across 15 matched Vina comparisons, the median mutation-associated Neu5Gc selectivity shift was −0.006. The pattern depended on the scoring function.</p>
+      <figure class="figure"><img src="peptide-docking.png" alt="Docking result distributions for both peptides, and selectivity shifts by scoring and search settings" width="2280" height="1102" loading="lazy"></figure>
+      <a href="https://github.com/Sam2216/glycan-selectivity/blob/main/docs/peptide-docking.md">Read the docking study ↗</a>
+    </article>
+  </div>
+  <div class="finding" aria-labelledby="finding">
+    <div><h3 id="finding">Linkage control</h3>
+    <p>SNA.V scored α2–6 higher than α2–3 in {{LINKAGE_POSITIVE}} of {{LINKAGE_PAIRS}} unflagged linkage pairs. On LacNAc–Sp0, the direction held for Neu5Ac and Neu5Gc.</p></div>
+    <div><dl class="effects"><div><dt>Neu5Ac</dt><dd>{{AC_LINKAGE}}</dd></div><div><dt>Neu5Gc</dt><dd>{{GC_LINKAGE}}</dd></div></dl><p class="caption">SNA.V array Z-score shift, α2–6 minus α2–3, on LacNAc–Sp0.</p></div>
+  </div>
 </section>
-<section id="explorer" aria-labelledby="explorer-title">
-  <h2 id="explorer-title">Inspect the matched pairs</h2>
+<section id="explorer" class="data-section" aria-labelledby="explorer-title">
+  <h2 id="explorer-title">Published pair explorer</h2>
   <p>Switch lectins and eligibility rules to see which glycans drive each comparison.</p>
   <div class="controls">
     <label>Lectin <select id="lectin">{{OPTIONS}}</select></label>
@@ -104,7 +163,7 @@ footer {padding:1.7rem 0 2.5rem; font-size:.92rem}
     <tbody id="pairs"></tbody></table>
   </div>
 </section>
-<section id="sensitivity" aria-labelledby="sensitivity-title">
+<section id="sensitivity" class="data-section" aria-labelledby="sensitivity-title">
   <h2 id="sensitivity-title">Change the inclusion rule</h2>
   <p>Median paired ΔZ (Neu5Gc minus Neu5Ac) across the pairs in each panel.</p>
   <div class="table" tabindex="0" role="region" aria-label="Sensitivity results">
@@ -114,7 +173,7 @@ footer {padding:1.7rem 0 2.5rem; font-size:.92rem}
 </section>
 </main>
 <footer class="wrap">
-  <p>Data derived from Bojar et al., Table S5. The original supplement is licensed CC BY-NC 4.0. <a href="https://doi.org/10.1021/acschembio.1c00689.s006">Data and attribution</a></p>
+  <p>Published array results derived from Bojar et al., Table S5. The original supplement is licensed CC BY-NC 4.0. <a href="https://doi.org/10.1021/acschembio.1c00689.s006">Data and attribution</a></p>
 </footer>
 <script type="application/json" id="data">{{DATA}}</script>
 <script>

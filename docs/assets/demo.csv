@@ -1,0 +1,14 @@
+run_id,reagent,condition,scaffold,linkage,spacer,unit,identity,signal
+demo-01,Reference lectin,10 nM,LacNAc,a2-3,Sp0,RFU,Neu5Ac,110
+demo-01,Reference lectin,10 nM,LacNAc,a2-3,Sp0,RFU,Neu5Gc,138
+demo-01,Reference lectin,10 nM,LacNAc,a2-6,Sp0,RFU,Neu5Ac,730
+demo-01,Reference lectin,10 nM,LacNAc,a2-6,Sp0,RFU,Neu5Gc,610
+demo-01,Reference lectin,10 nM,Lactose,a2-3,Sp0,RFU,Neu5Gc,82
+demo-01,Reference lectin,10 nM,Lactose,a2-6,Sp0,RFU,Neu5Ac,151
+demo-01,Reference lectin,10 nM,LacNAc,a2-3,Sp8,RFU,Neu5Ac,122
+demo-01,Reference lectin,10 nM,LacNAc,a2-3,Sp8,RFU,Neu5Ac,125
+demo-01,Reference lectin,10 nM,LacNAc,a2-3,Sp8,RFU,Neu5Gc,156
+demo-02,Candidate reagent,10 nM,LacNAc,a2-3,Sp0,RFU,Neu5Ac,142
+demo-02,Candidate reagent,10 nM,LacNAc,a2-3,Sp0,RFU,Neu5Gc,217
+demo-02,Candidate reagent,10 nM,LacNAc,a2-6,Sp0,RFU,Neu5Ac,500
+demo-02,Candidate reagent,10 nM,LacNAc,a2-6,Sp0,RFU,Neu5Gc,492
